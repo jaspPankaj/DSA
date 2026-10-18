@@ -1,79 +1,40 @@
-// #include <iostream>
-// #include <vector>
-
-// using namespace std;
-
-// vector<int> NextGreater(vector<int> arr){
-//     // Initialize the result vector with -1 of the same size as arr
-//     vector<int> ng(arr.size(), -1); 
-        
-//     for(int i = 0; i < arr.size(); i++){
-//         for(int j = i + 1; j < arr.size(); j++){ // Start from i + 1
-//              if(arr[j] > arr[i]){
-//                 ng[i] = arr[j]; // Store the greater element for index i
-//                 break;
-//              }
-//         }
-//     }
-    
-//     return ng;
-// }
-
-// int main(){
-//    vector<int> arr = {4 , 6 , 7 , 1 , 10};
-//    vector<int> ng = NextGreater(arr);
-
-//    for(int i = 0; i < ng.size(); i++){
-//        cout << ng[i] << " ";
-//    }
-//    cout << endl;
-   
-//    return 0;
-// }
-
-
-
-
-
-
 #include <iostream>
 #include <vector>
 #include <stack>
-
 using namespace std;
 
-vector<int> NextGreater(vector <int> &arr){
+vector<int> stockSpan(vector<int>& prices) {
+    int n = prices.size();
+    vector<int> span(n);
+    stack<int> st;  // Stores day indices
 
-    int n = arr.size();
-    vector<int> ans(n);
-    stack<int> st;
-
-    for(int i = n; i >= 0; i--){
-        while(!st.empty() && st.top() <= arr[i]){
+    for (int i = 0; i < n; i++) {
+        // Remove previous prices <= today's price
+        while (!st.empty() && prices[st.top()] <= prices[i]) {
             st.pop();
         }
 
-        if(st.empty()){
-            ans[i] = -1;
-        }
-        else{
-            ans[i] = st.top();
+        // Calculate today's span
+        if (st.empty()) {
+            span[i] = i + 1;
+        } else {
+            span[i] = i - st.top();
         }
 
-        st.push(arr[i]);
+        // Store today's index
+        st.push(i);
     }
-   return ans;
+
+    return span;
 }
 
+int main() {
+    vector<int> prices = {100, 80, 60, 70, 75};
 
+    vector<int> result = stockSpan(prices);
 
-int main(){
-     vector<int> arr = {3, 7, 4, 9};
-
-    vector<int> ans = NextGreater(arr);
-
-    for (int i = 0; i < ans.size(); i++) {
-        cout << ans[i] << " ";
+    for (int x : result) {
+        cout << x << " ";
     }
 
     return 0;
