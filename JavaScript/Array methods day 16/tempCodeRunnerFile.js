@@ -5,7 +5,8 @@ const product = {
     name: "Mayura Earrings",
     price: 499,
     color: "Golden",
-    stock: 15
+    stock: 15,
+     seller : {name:"Ardha Jweles"}
 };
 
 // Complete these tasks:
@@ -42,4 +43,4 @@ const calculateTotal= (...prices) =>{
 calculateTotal();
 
 // 6. Use optional chaining to safely access product.seller.name.
-
+console.log(product.seller?.name);
