@@ -1,11 +1,23 @@
-const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const product = {
+    name: "Shakti Earrings",
+    price: 599,
+    color: "Antique Gold"
+};
 
-for(let i = 0; i < nums.lenght; i++){
-    console.log(i);
-  if(nums[i] % 2 === 0){
-    console.log(nums[i]);
-    if(nums[i] == 7){
-      break;
-    }
-  }
-}
+
+// Complete these tasks:
+// 1. Convert the product object into a JSON string.
+
+let NewProduct = JSON.stringify(product);
+console.log(NewProduct);
+
+// 2. Save it in Local Storage using the key "ardhaProduct".
+
+localStorage.setItem("ardhaProduct" , NewProduct);
+
+// 3. Retrieve the saved information.
+let newData = localStorage.getItem(ardhaProduct);
+console.log(newData);
+// 4. Convert it back into a JavaScript object.
+// 5. Print the product name and price.
+// 6. Remove the saved product using removeItem().

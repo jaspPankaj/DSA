@@ -29,17 +29,19 @@ console.log(newProduct);
 
 // 5. Write a function calculateTotal(...prices) that returns the sum of all prices.
 
-let prices =[10,15,85,95,2,3];
 
-const calculateTotal= (...prices) =>{
-    let total=0;
+let prices = [10, 15, 85, 95, 2, 3];
 
-    for(let p of prices){
-        total= total + p;
+const calculateTotal = (...prices) => {
+    let total = 0;
+
+    for (let p of prices) {
+        total = total + p;
     }
-    console.log(total);
-}
-calculateTotal();
 
+    return total;
+}
+
+console.log(calculateTotal(...prices));
 // 6. Use optional chaining to safely access product.seller.name.
 
