@@ -1,23 +1,18 @@
-const product = {
-    name: "Shakti Earrings",
-    price: 599,
-    color: "Antique Gold"
-};
+// 1. Create a Promise that resolves with "Welcome to ARDHA" after 2 seconds. Display it using .then().
 
 
-// Complete these tasks:
-// 1. Convert the product object into a JSON string.
+let welcomeText = new Promise(function(resolve, reject) {
 
-let NewProduct = JSON.stringify(product);
-console.log(NewProduct);
+    setTimeout(function() {
+        resolve("Welcome to ARDHA");
+    }, 20000);
 
-// 2. Save it in Local Storage using the key "ardhaProduct".
+});
 
-localStorage.setItem("ardhaProduct" , NewProduct);
+welcomeText.then(function(message) {
+    console.log(message);
+});
 
-// 3. Retrieve the saved information.
-let newData = localStorage.getItem(ardhaProduct);
-console.log(newData);
-// 4. Convert it back into a JavaScript object.
-// 5. Print the product name and price.
-// 6. Remove the saved product using removeItem().
+// 2. Create an async function that waits for a Promise returning ₹499 and prints the price.
+// 3. Create a Promise that rejects with "Payment declined" and handle it using try...catch and async/await.
+

@@ -1,0 +1,23 @@
+// 1. Create a Promise that resolves with "Welcome to ARDHA" after 2 seconds. Display it using .then().
+
+
+let welcomeText = new Promise(function(resolve, reject) {
+
+    setTimeout(function() {
+        resolve("Welcome to ARDHA");
+    }, 2000);
+
+});
+
+welcomeText.then(function(message) {
+    console.log(message);
+});
+
+// 2. Create an async function that waits for a Promise returning ₹499 and prints the price.
+
+const productPrice = async (price) => {
+    
+}
+
+// 3. Create a Promise that rejects with "Payment declined" and handle it using try...catch and async/await.
+
