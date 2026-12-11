@@ -1,18 +1,28 @@
-// 1. Create a Promise that resolves with "Welcome to ARDHA" after 2 seconds. Display it using .then().
+const product = {
+  name: "Mayura Jhumkas",
+  price: 799,
+  color: "Antique Gold",
+};
 
+const addProduct = async () =>{
+    
+    try{
+        const productdata = await fetch("https://jsonplaceholder.typicode.com/post",{
+        method : "POST",
+        headers : {
+            "Content-Type" : "application/json"
+        },
+        body : JSON.stringify(product)
+        });
 
-let welcomeText = new Promise(function(resolve, reject) {
+        const data = await productdata.json();
 
-    setTimeout(function() {
-        resolve("Welcome to ARDHA");
-    }, 20000);
+        console.log(data);
 
-});
+    }catch(error)
+    {
+        console.log("Request Failed");
+    }    
+}
 
-welcomeText.then(function(message) {
-    console.log(message);
-});
-
-// 2. Create an async function that waits for a Promise returning ₹499 and prints the price.
-// 3. Create a Promise that rejects with "Payment declined" and handle it using try...catch and async/await.
-
+addProduct();
