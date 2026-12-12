@@ -1,28 +1,15 @@
-const product = {
-  name: "Mayura Jhumkas",
-  price: 799,
-  color: "Antique Gold",
-};
+console.log("Start");
 
-const addProduct = async () =>{
-    
-    try{
-        const productdata = await fetch("https://jsonplaceholder.typicode.com/post",{
-        method : "POST",
-        headers : {
-            "Content-Type" : "application/json"
-        },
-        body : JSON.stringify(product)
-        });
+setTimeout(() => {
+    console.log("Timer");
+}, 1000);
 
-        const data = await productdata.json();
+Promise.resolve().then(() => {
+    console.log("Promise 1");
+});
 
-        console.log(data);
+Promise.resolve().then(() => {
+    console.log("Promise 2");
+});
 
-    }catch(error)
-    {
-        console.log("Request Failed");
-    }    
-}
-
-addProduct();
+console.log("End");
