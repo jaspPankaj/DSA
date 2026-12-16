@@ -1,15 +1,25 @@
-console.log("Start");
+// Set method
 
-setTimeout(() => {
-    console.log("Timer");
-}, 1000);
+let sizesAvailable = new Set([26 , 28 , 30 , 32 , 28 , 30]);
 
-Promise.resolve().then(() => {
-    console.log("Promise 1");
-});
+// add(value) method
+sizesAvailable.add(36);
 
-Promise.resolve().then(() => {
-    console.log("Promise 2");
-});
+console.log(sizesAvailable);
 
-console.log("End");
+// has(value)  method
+console.log(sizesAvailable.has(44));
+
+
+console.log(sizesAvailable.delete(30));
+
+// size method
+console.log(sizesAvailable.size);
+
+// Iterating over Set
+// Using for...of:
+let fruits = new Set(["Apple", "Mango", "Banana"]);
+
+for (let fruit of fruits) {
+    console.log(fruit);
+}
