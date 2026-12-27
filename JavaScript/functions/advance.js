@@ -47,6 +47,24 @@ calculate(10,5,multiply);
 // - If negative, call it with "Negative".
 // - If zero, call it with "Zero".
 
+function checkStatus(status){
+    console.log(status);
+}
+
+function checkNumber(num, callback){
+    if(num==0){
+        return callback("zero");
+    } else if(num >=0)
+    {
+        return callback("Postive");
+    }
+    else{
+       return callback("Negative");
+    }
+}
+checkNumber(0,checkStatus);
+checkNumber(5,checkStatus);
+checkNumber(-9,checkStatus);
 
 // Create a callback function that prints the received message.
 // B. Higher-Order Functions
@@ -58,6 +76,20 @@ calculate(10,5,multiply);
 // Expected:
 // operate(5, double); // 10
 // operate(5, square); // 25
+function operate(num, callback){
+    console.log(callback(num));
+}
+
+function double(num){
+    return num *2;
+}
+
+function square(num){
+    return num *num;
+}
+
+operate(5, double); 
+operate(5, square);
 
 
 // Q25. Function returning another function
@@ -68,6 +100,16 @@ calculate(10,5,multiply);
 // const triple = multiplier(3);
 // console.log(double(5)); // 10
 // console.log(triple(5)); // 15
+ 
+function multiplier(factor){
+    return function(num){
+        return factor*num;
+    } 
+}
+const double = multiplier(2);
+const triple = multiplier(3);
+console.log(double(5)); // 10
+console.log(triple(5)); // 15
 
 
 // C. Nested Functions
